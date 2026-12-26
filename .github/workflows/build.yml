@@ -3,6 +3,11 @@ on:
   pull_request: {}
   push:
     branches: ['**']
+    # Don't build or deploy when only guidance for developers and AI Agents changes
+    paths-ignore:
+      - '.claude/**'
+      - 'AGENTS.md'
+      - 'README.md'
 permissions:
   contents: read
 jobs:
