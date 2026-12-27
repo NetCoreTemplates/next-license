@@ -16,22 +16,16 @@ type ValidateAuthProps = {
   redirectTo?: string
 }
 export function ValidateAuth<TOriginalProps extends object>(Component: React.FC<TOriginalProps>, validateProps?: ValidateAuthProps) {
-  let { role, permission, redirectTo } = validateProps ?? {}
+  const { role, permission, redirectTo } = validateProps ?? {}
   const ValidatedComponent: React.FC<TOriginalProps> = (props) => {
     const router = useRouter()
     const pathname = usePathname()
     const authProps = useAuth()
     const { user, isAuthenticated, hasRole } = authProps
-    redirectTo ??= pathname
+    const target = redirectTo ?? pathname
 
     const shouldRedirect = () =>
-      !isAuthenticated
-        ? Routes.signin(redirectTo)
-        : role && !hasRole(role)
-          ? Routes.forbidden()
-          : permission && !hasRole(permission)
-            ? Routes.forbidden()
-            : null
+      !isAuthenticated ? Routes.signin(target) : role && !hasRole(role) ? Routes.forbidden() : permission && !hasRole(permission) ? Routes.forbidden() : null
     useEffect(() => {
       const goTo = shouldRedirect()
       if (goTo) {
